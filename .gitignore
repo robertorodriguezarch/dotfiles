@@ -26,3 +26,11 @@ Music/
 .env.*
 !.env.example
 *.key
+
+# Local configuration backups
+*.bak
+*.old
+*.pre-stow
+
+# Nested Git metadata
+**/.git/
