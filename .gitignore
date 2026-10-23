@@ -13,3 +13,16 @@ Downloads/
 Pictures/
 Videos/
 Music/
+
+# Sensitive credentials and machine-specific secrets
+.config/gh/hosts.yml
+.config/go/telemetry/local/upload.token
+.config/kdeconnect/privateKey.pem
+.config/kdeconnect/certificate.pem
+.config/pulse/cookie
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+*.key
