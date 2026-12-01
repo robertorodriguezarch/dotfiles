@@ -7,6 +7,25 @@ hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1 
 hl.workspace_rule({ workspace = "1", monitor = "DP-1" })
 -- hl.workspace_rule({ workspace = "2", monitor = "eDP-1" })
 
+-- Disable ThinkPad screen when lid closes
+hl.bind("switch:on:Lid Switch", function()
+	hl.monitor({
+		output = "eDP-1",
+		disabled = true,
+	})
+end, { locked = true })
+
+-- Enable ThinkPad screen when lid opens
+hl.bind("switch:off:Lid Switch", function()
+	hl.monitor({
+		output = "eDP-1",
+		disabled = false,
+		mode = "preferred",
+		position = "auto",
+		scale = "1",
+	})
+end, { locked = true })
+
 -- PROGRAMS
 local browser = "firefox"
 local terminal = "kitty"
@@ -15,6 +34,7 @@ local menu = "wofi --show drun"
 
 -- AUTOSTART (only at session start, not on reload)
 hl.on("hyprland.start", function()
+	hl.exec_cmd("~/.local/bin/auto-touchpad.sh")
 	hl.exec_cmd("waybar")
 	hl.exec_cmd("swaync")
 	hl.exec_cmd("hyprpaper")
@@ -61,11 +81,12 @@ hl.config({
 		kb_variant = "",
 		kb_model = "",
 		kb_rules = "",
-		repeat_rate = 30,
-		repeat_delay = 400,
+		repeat_rate = 40,
+		repeat_delay = 250,
 		follow_mouse = 1,
-		sensitivity = 0.35,
-		touchpad = { natural_scroll = false },
+		-- sensitivity = 0.35,
+		sensitivity = 1.0,
+		touchpad = { natural_scroll = false, disable_while_typing = true },
 	},
 })
 
@@ -97,7 +118,7 @@ for _, spec in ipairs({
 end
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
-hl.device({ name = "epic-mouse-v1", sensitivity = -0.5 })
+hl.device({ name = "logitech-g502-hero-gaming-mouse", accel_profile = "custom 1.0 0.0 2.5", scroll_factor = 1.5 })
 
 -- KEYBINDINGS
 local mod = "ALT"
