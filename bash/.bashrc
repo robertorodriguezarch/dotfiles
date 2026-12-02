@@ -26,7 +26,5 @@ export ANDROID_HOME="$HOME/Android/Sdk/"
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
 
 # Minimal colored Bash prompt
-PS1='\[\e[1;34m\]\W\$\[\e[0m\] '
-
-# Syntax highlighting and autosuggestions
-[[ -f /usr/share/blesh/ble.sh ]] && source /usr/share/blesh/ble.sh
+# PS1='\[\e[1;34m\]\W\$\[\e[0m\] '
+PS1='\[\e[38;2;86;156;214m\]\W\$\[\e[0m\] '
