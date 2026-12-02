@@ -1,5 +1,5 @@
 .cache/
-.local/
+/.local/
 .config/Code*
 .config/Code - OSS/
 .config/Code*/
