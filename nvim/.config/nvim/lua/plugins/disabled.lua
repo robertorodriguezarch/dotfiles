@@ -11,8 +11,8 @@ return {
     "saghen/blink.cmp",
     enabled = true,
   },
-  {
-    "nvim-mini/mini.pairs",
-    enabled = false,
-  },
+  -- {
+  --   "nvim-mini/mini.pairs",
+  --   enabled = false,
+  -- },
 }
