@@ -34,3 +34,6 @@ Music/
 
 # Nested Git metadata
 **/.git/
+
+# Legacy root-level configuration directory
+/.config/
