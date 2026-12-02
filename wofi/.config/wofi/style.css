@@ -1,0 +1,103 @@
+/* VS Code Dark+ inspired Wofi theme */
+
+@define-color bg       #1e1e1e;
+@define-color surface  #252526;
+@define-color input    #3c3c3c;
+@define-color text     #d4d4d4;
+@define-color muted    #858585;
+@define-color border   #454545;
+@define-color blue     #007acc;
+@define-color selected #094771;
+
+* {
+    font-family: 'CaskaydiaCove Nerd Font', monospace;
+    font-size: 18px;
+}
+
+/* Window */
+window {
+    margin: 0px;
+    padding: 10px;
+    border: 1px solid @border;
+    border-radius: 8px;
+    background-color: @bg;
+}
+
+/* Inner Box */
+#inner-box {
+    margin: 5px;
+    padding: 10px;
+    border: none;
+    background-color: @bg;
+}
+
+/* Outer Box */
+#outer-box {
+    margin: 5px;
+    padding: 10px;
+    border: none;
+    background-color: @bg;
+}
+
+/* Scroll */
+#scroll {
+    margin: 0px;
+    padding: 10px;
+    border: none;
+    background-color: @bg;
+}
+
+/* Input */
+#input {
+    margin: 5px 20px;
+    padding: 10px;
+    border: 1px solid @border;
+    border-radius: 4px;
+    color: @text;
+    background-color: @input;
+}
+
+#input image {
+    border: none;
+    color: @blue;
+}
+
+#input * {
+    outline: none;
+}
+
+/* Text */
+#text {
+    margin: 5px;
+    border: none;
+    color: @text;
+}
+
+/* Entry */
+#entry {
+    background-color: @bg;
+    border: none;
+    border-radius: 4px;
+}
+
+#entry arrow {
+    border: none;
+    color: @muted;
+}
+
+/* Selected Entry */
+#entry:selected {
+    background-color: @selected;
+}
+
+#entry:selected #text {
+    color: #ffffff;
+}
+
+#entry:selected arrow {
+    color: #ffffff;
+}
+
+#entry:drop(active) {
+    background-color: @blue;
+}
