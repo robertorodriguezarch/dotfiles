@@ -1,0 +1,6 @@
+/* TypeRacer - Hide racetrack only */
+@-moz-document domain("play.typeracer.com") {
+    div:has(> .border-racetrack-separator) {
+        display: none !important;
+    }
+}
