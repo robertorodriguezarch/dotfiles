@@ -1,0 +1,3 @@
+# Disable ThinkPad F8 wireless toggle
+evdev:name:ThinkPad Extra Buttons:dmi:*
+ KEYBOARD_KEY_04=reserved
