@@ -1,0 +1,6 @@
+[Unit]
+Description=Clean unused pacman cache
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/clean-pacman-cache.sh
