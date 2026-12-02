@@ -1,0 +1,7 @@
+# VS Code-inspired Bash syntax highlighting
+ble-color-setface syntax_default 'fg=252'
+ble-color-setface syntax_command 'fg=81'
+ble-color-setface command_builtin 'fg=81'
+ble-color-setface command_file 'fg=81'
+ble-color-setface syntax_quoted 'fg=114'
+ble-color-setface syntax_error 'fg=203'
