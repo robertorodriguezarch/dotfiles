@@ -2,10 +2,26 @@
 -- Keep your original .conf until you have tested this file.
 
 -- MONITORS
-hl.monitor({ output = "DP-1", mode = "2560x1440@180", position = "0x0", scale = 1 })
-hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1 })
-hl.workspace_rule({ workspace = "1", monitor = "DP-1", default = true })
--- hl.workspace_rule({ workspace = "2", monitor = "eDP-1" })
+local external_monitor = "desc:AOC Q27GXMN 1APQ9JA002594"
+
+hl.monitor({
+	output = external_monitor,
+	mode = "2560x1440@180",
+	position = "0x0",
+	scale = 1,
+})
+
+hl.monitor({
+	output = "eDP-1",
+	mode = "preferred",
+	position = "auto",
+	scale = 1,
+})
+
+hl.workspace_rule({
+	workspace = "1",
+	monitor = external_monitor,
+})
 
 -- Disable ThinkPad screen when lid closes
 hl.bind("switch:on:Lid Switch", function()
@@ -120,7 +136,7 @@ for _, spec in ipairs({
 end
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
-hl.device({ name = "logitech-g502-hero-gaming-mouse", accel_profile = "custom 1.0 0.0 1.8", scroll_factor = 1.5 })
+hl.device({ name = "logitech-g502-hero-gaming-mouse", accel_profile = "custom 1.0 0.0 1.65", scroll_factor = 1.5 })
 
 -- KEYBINDINGS
 local mod = "ALT"
