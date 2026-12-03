@@ -61,12 +61,13 @@ hl.config({
 		allow_tearing = false,
 		layout = "dwindle",
 	},
+	render = { direct_scanout = 0 },
 	decoration = {
 		rounding = 0,
 		active_opacity = 1.0,
 		inactive_opacity = 1.0,
-		shadow = { enabled = true, range = 4, render_power = 3, color = "rgba(1a1a1aee)" },
-		blur = { enabled = true, size = 3, passes = 1, vibrancy = 0.1696 },
+		shadow = { enabled = false, range = 4, render_power = 3, color = "rgba(1a1a1aee)" },
+		blur = { enabled = false, size = 3, passes = 1, vibrancy = 0.1696 },
 	},
 	animations = { enabled = false },
 	master = { new_status = "master" },
@@ -75,6 +76,7 @@ hl.config({
 		disable_hyprland_logo = true,
 		middle_click_paste = false,
 		disable_splash_rendering = true,
+		vrr = 0,
 	},
 	input = {
 		kb_layout = "us",
