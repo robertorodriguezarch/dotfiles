@@ -1,7 +1,7 @@
 # External monitor connected
 profile docked {
     output eDP-1 disable 
-    output "AOC Q27G3XMN 1APQ9JA002594" enable
+    output "AOC Q27G3XMN 1APQ9JA002594" enable mode 2560x1440@180Hz position 0,0 scale 1
   }
 
 # External monitor disconnected

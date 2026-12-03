@@ -2,7 +2,7 @@
 -- Keep your original .conf until you have tested this file.
 
 -- MONITORS
-local external_monitor = "desc:AOC Q27GXMN 1APQ9JA002594"
+local external_monitor = "desc:AOC Q27G3XMN 1APQ9JA002594"
 
 hl.monitor({
 	output = external_monitor,
@@ -136,7 +136,7 @@ for _, spec in ipairs({
 end
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
-hl.device({ name = "logitech-g502-hero-gaming-mouse", accel_profile = "custom 1.0 0.0 1.65", scroll_factor = 1.5 })
+hl.device({ name = "logitech-g502-hero-gaming-mouse", accel_profile = "custom 1.0 0.0 1.55", scroll_factor = 1.5 })
 
 -- KEYBINDINGS
 local mod = "ALT"
