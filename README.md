@@ -183,7 +183,7 @@ Mouse movement and scrolling are configured through Hyprland, while keyboard-sty
 
 | Setting | Configuration |
 |---|---|
-| Custom acceleration multiplier | 1.8 |
+| Custom acceleration multiplier | 1.7 |
 | Scroll factor | 1.5 |
 | Scroll wheel tilt left | Ctrl + Shift + Tab |
 | Scroll wheel tilt right | Ctrl + Tab |
