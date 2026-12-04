@@ -136,7 +136,7 @@ for _, spec in ipairs({
 end
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
-hl.device({ name = "logitech-g502-hero-gaming-mouse", accel_profile = "custom 1.0 0.0 1.55", scroll_factor = 1.5 })
+hl.device({ name = "logitech-g502-hero-gaming-mouse", accel_profile = "custom 1.0 0.0 1.50", scroll_factor = 1.5 })
 
 -- KEYBINDINGS
 local mod = "ALT"
