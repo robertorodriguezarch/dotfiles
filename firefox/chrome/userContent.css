@@ -4,3 +4,15 @@
         display: none !important;
     }
 }
+
+/* Gmail - Hide startup loading screen */
+@-moz-document domain("mail.google.com") {
+  #loading,
+  #explosion_clipper_div,
+  #nlpt,
+  #loading img {
+    visibility: hidden !important;
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
