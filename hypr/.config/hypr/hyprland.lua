@@ -12,7 +12,7 @@ hl.monitor({
 })
 
 hl.monitor({
-	output = "eDP-1",
+	output = "desc:Lenovo Group Limited 0x41B5",
 	mode = "preferred",
 	position = "auto",
 	scale = 1,
@@ -102,8 +102,8 @@ hl.config({
 		repeat_rate = 40,
 		repeat_delay = 250,
 		follow_mouse = 1,
-		-- sensitivity = 0.35,
 		sensitivity = 1.0,
+		numlock_by_default = true,
 		touchpad = { natural_scroll = false, disable_while_typing = true },
 	},
 })
@@ -136,7 +136,7 @@ for _, spec in ipairs({
 end
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
-hl.device({ name = "logitech-g502-hero-gaming-mouse", accel_profile = "custom 1.0 0.0 1.50", scroll_factor = 1.5 })
+hl.device({ name = "logitech-g502-hero-gaming-mouse", accel_profile = "custom 1.0 0.0 1.25", scroll_factor = 1.5 })
 
 -- KEYBINDINGS
 local mod = "ALT"
@@ -198,8 +198,6 @@ end
 -- Workspace cycling and mouse movement: preserve original direction.
 bind(mod .. " + TAB", hl.dsp.focus({ workspace = "e+1" }))
 bind(mod .. " + SHIFT + TAB", hl.dsp.focus({ workspace = "e-1" }))
-bind(mod .. " + mouse_up", hl.dsp.focus({ workspace = "e+1" }))
-bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e-1" }))
 bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
@@ -225,3 +223,25 @@ hl.window_rule({
 	match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
 	no_focus = true,
 })
+
+-- Screen magnification
+local function zoom_screen(amount)
+	local current = hl.get_config("cursor.zoom_factor") or 1.0
+	local target = math.max(1.0, math.min(3.0, current + amount))
+
+	hl.config({
+		cursor = {
+			zoom_factor = target,
+		},
+	})
+end
+
+-- Zoom in
+hl.bind(mod .. " + mouse_up", function()
+	zoom_screen(0.50)
+end, { repeating = false })
+
+-- Zoom out
+hl.bind(mod .. " + mouse_down", function()
+	zoom_screen(-0.50)
+end, { repeating = false })
