@@ -57,6 +57,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd(browser)
 	hl.exec_cmd("hyprctl dispatch workspace 1")
 	hl.exec_cmd("kanshi")
+	hl.exec_cmd("hyprsunset")
 end)
 
 -- ENVIRONMENT
@@ -245,3 +246,10 @@ end, { repeating = false })
 hl.bind(mod .. " + mouse_down", function()
 	zoom_screen(-0.50)
 end, { repeating = false })
+
+-- NIGHT LIGHT
+hl.bind("F7", hl.dsp.exec_cmd("hyprctl hyprsunset temperature 6500"), { repeating = false })
+
+hl.bind("F8", hl.dsp.exec_cmd("hyprctl hyprsunset temperature -500"), { repeating = false })
+
+hl.bind("F9", hl.dsp.exec_cmd("hyprctl hyprsunset temperature +500"), { repeating = false })
