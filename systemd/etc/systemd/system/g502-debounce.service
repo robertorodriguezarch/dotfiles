@@ -1,0 +1,13 @@
+[Unit]
+Description=Logitech G502 HERO input debounce filter
+After=systemd-udevd.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python /usr/local/bin/g502-debounce.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
