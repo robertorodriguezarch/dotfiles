@@ -1,0 +1,13 @@
+[Unit]
+Description=Automatic EarPods Mono Audio Switching
+After=pipewire-pulse.service wireplumber.service
+Wants=pipewire-pulse.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/earpods-audio-auto
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

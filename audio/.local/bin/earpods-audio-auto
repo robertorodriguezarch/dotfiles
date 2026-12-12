@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+
+EARPODS="alsa_output.usb-Apple__Inc._EarPods_ML4JTWRJQ4-00.analog-stereo"
+MONO="earpods_mono"
+
+update_audio() {
+  local sinks bluetooth current fallback
+
+  sinks=$(pactl list short sinks | awk '{print $2}') || return
+  current=$(pactl get-default-sink)
+
+  # Prefer Bluetooth headphones when connected.
+  bluetooth=$(printf '%s\n' "$sinks" |
+    grep '^bluez_output\.' | head -n 1)
+
+  if [[ -n "$bluetooth" ]]; then
+    [[ "$current" == "$bluetooth" ]] ||
+      pactl set-default-sink "$bluetooth"
+    return
+  fi
+
+  # Use mono exclusively for Apple EarPods.
+  if grep -Fxq "$EARPODS" <<<"$sinks"; then
+    if ! grep -Fxq "$MONO" <<<"$sinks"; then
+      pactl load-module module-remap-sink \
+        sink_name="$MONO" \
+        sink_properties=device.description=EarPods_Mono \
+        master="$EARPODS" \
+        channels=1 channel_map=mono remix=yes \
+        >/dev/null || return
+    fi
+
+    pactl list short sinks | awk '{print $2}' |
+      grep -Fxq "$MONO" || return
+
+    [[ "$current" == "$MONO" ]] ||
+      pactl set-default-sink "$MONO"
+    return
+  fi
+
+  # Restore a stereo device after headphones disconnect.
+  if [[ "$current" == "$MONO" ||
+    "$current" == "$EARPODS" ||
+    "$current" == bluez_output.* ]]; then
+
+    fallback=$(printf '%s\n' "$sinks" |
+      grep '^alsa_output\.usb-Lenovo_ThinkPad_USB-C_Dock' |
+      head -n 1)
+
+    if [[ -z "$fallback" ]]; then
+      fallback=$(printf '%s\n' "$sinks" |
+        grep '^alsa_output\.pci-' | head -n 1)
+    fi
+
+    [[ -z "$fallback" ]] ||
+      pactl set-default-sink "$fallback"
+  fi
+}
+
+# Run on startup and whenever audio devices change.
+while true; do
+  update_audio
+
+  pactl subscribe | while IFS= read -r event; do
+    case "$event" in
+    *"on sink"* | *"on card"* | *"on server"*)
+      update_audio
+      ;;
+    esac
+  done
+
+  sleep 1
+done
